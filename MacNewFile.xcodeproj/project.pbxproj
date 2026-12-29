@@ -47,11 +47,22 @@
 			);
 			target = DE67E2842F26C23200BFE7DF /* MacNewFileFinderExtension */;
 		};
+		DE67E2A02F26C1FD00BFE7DF /* Exceptions for "MacNewFile" folder in "MacNewFile" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				SidebarIcon,
+			);
+			target = DE67E26B2F26C1FD00BFE7DF /* MacNewFile */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		DE67E26E2F26C1FD00BFE7DF /* MacNewFile */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DE67E2A02F26C1FD00BFE7DF /* Exceptions for "MacNewFile" folder in "MacNewFile" target */,
+			);
 			path = MacNewFile;
 			sourceTree = "<group>";
 		};
@@ -112,6 +123,7 @@
 				DE67E2692F26C1FD00BFE7DF /* Frameworks */,
 				DE67E26A2F26C1FD00BFE7DF /* Resources */,
 				DE67E2922F26C23200BFE7DF /* Embed Foundation Extensions */,
+				DE67E2A12F26C1FD00BFE7DF /* Add Sidebar Icon */,
 			);
 			buildRules = (
 			);
@@ -205,6 +217,28 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		DE67E2A12F26C1FD00BFE7DF /* Add Sidebar Icon */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Add Sidebar Icon";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\n# Finder shows these template images, not the app icon, for drives the Finder\n# extension watches. Asset catalogs can't hold them, so rebuild the icns here.\niconset=\"$DERIVED_FILE_DIR/AppIcon.iconset\"\nrm -rf \"$iconset\"\nmkdir -p \"$iconset\"\nsrc=\"$SRCROOT/MacNewFile/Assets.xcassets/AppIcon.appiconset\"\n# The source images are WebP files with a .png extension; iconutil needs real PNGs.\nsips -s format png \"$src/16-mac.png\" --out \"$iconset/icon_16x16.png\" >/dev/null\nsips -s format png \"$src/32-mac 1.png\" --out \"$iconset/icon_16x16@2x.png\" >/dev/null\nsips -s format png \"$src/32-mac.png\" --out \"$iconset/icon_32x32.png\" >/dev/null\nsips -s format png \"$src/64-mac.png\" --out \"$iconset/icon_32x32@2x.png\" >/dev/null\nsips -s format png \"$src/128-mac.png\" --out \"$iconset/icon_128x128.png\" >/dev/null\nsips -s format png \"$src/256-mac.png\" --out \"$iconset/icon_128x128@2x.png\" >/dev/null\nsips -s format png \"$src/256-mac 1.png\" --out \"$iconset/icon_256x256.png\" >/dev/null\nsips -s format png \"$src/512-mac.png\" --out \"$iconset/icon_256x256@2x.png\" >/dev/null\nsips -s format png \"$src/512-mac 1.png\" --out \"$iconset/icon_512x512.png\" >/dev/null\nsips -s format png \"$src/1024-mac.png\" --out \"$iconset/icon_512x512@2x.png\" >/dev/null\ncp \"$SRCROOT\"/MacNewFile/SidebarIcon/*.png \"$iconset\"/\niconutil -c icns -o \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/AppIcon.icns\" \"$iconset\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		DE67E2682F26C1FD00BFE7DF /* Sources */ = {
@@ -370,7 +404,9 @@
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MacNewFile/Info.plist;
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSMainStoryboardFile = Main;
@@ -407,7 +443,9 @@
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MacNewFile/Info.plist;
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSMainStoryboardFile = Main;
